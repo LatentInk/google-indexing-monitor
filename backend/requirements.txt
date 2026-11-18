@@ -1,0 +1,11 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+sqlalchemy>=2.0,<3
+alembic>=1.15,<2
+httpx>=0.28,<1
+cryptography>=44,<49
+defusedxml==0.7.1
+python-dotenv>=1,<2
+tzdata>=2025
+pytest>=8,<10
+filelock>=3,<4
