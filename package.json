@@ -1,0 +1,12 @@
+{
+  "name": "indextrack-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node site/build.mjs",
+    "test": "node site/build.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

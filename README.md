@@ -1,5 +1,7 @@
 # Google Indexing Monitor
 
+Distributed as **IndexTrack** through the [official download and documentation website](https://indextrack.vercel.app). The website is a static build; monitoring runs locally and the downloadable source archive is hosted on GitHub.
+
 A local Search Console workspace for discovered URLs, recorded inspections, sitemap discovery, and manual indexing review. The dashboard counts records in the workspace. A URL discovered in a sitemap still needs an inspection to establish its recorded status.
 
 ## Start on Windows
