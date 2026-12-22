@@ -1,6 +1,7 @@
 # How to read Google URL Inspection results without misinterpreting indexing status
 Learn to interpret recorded coverage, crawl, canonical and error information in the IndexTrack workspace.
 Inspection analysis
+Published: 2026-12-22
 
 An indexing dashboard is useful when its numbers lead to informed decisions. URL Inspection information can contain several signals, and interpreting one field in isolation may lead to unnecessary work. IndexTrack records the data returned by the Google Search Console URL Inspection API for a specific URL under an authorized property. The application displays current recorded status, associated details and earlier observations. Understanding what these records represent helps you identify meaningful issues and choose the next step, especially when a website has recently published or changed content.
 

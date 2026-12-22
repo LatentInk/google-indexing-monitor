@@ -1,6 +1,7 @@
 # Connecting Google Search Console with privacy in mind
 Understand local OAuth configuration, permission scopes, encrypted tokens and responsible handling of your Search Console records.
 Privacy and OAuth
+Published: 2026-12-22
 
 Google Search Console exposes information that can be valuable and potentially sensitive to website owners. A property list can reveal business relationships and website infrastructure, while URL inspection details can expose paths or canonical decisions. Before authorizing any monitoring tool, understand how access is granted and how the resulting information is stored. IndexTrack uses a local application and a Google Cloud OAuth client controlled by its user. That architecture keeps the application workspace and credentials on your computer and lets you manage the authorization directly.
 

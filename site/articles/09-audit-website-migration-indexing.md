@@ -1,6 +1,7 @@
 # Monitor indexing before and after a website migration with IndexTrack
 Create a pre-migration baseline, inspect key URLs after rollout, and use recorded Search Console evidence to guide follow-up.
 Technical SEO
+Published: 2026-12-22
 
 A website migration can change many signals at once. URLs may move, redirects can be introduced, the sitemap can be rebuilt, and search engines may need time to process the changes. A reliable monitoring procedure gives the team a way to understand what was observed before the migration and what has changed afterward. IndexTrack provides a local workspace for Search Console URL inspections and their history. While it cannot establish whether every migration implementation detail is correct, it can support evidence-based follow-up on selected addresses when Google's recorded information becomes available.
 

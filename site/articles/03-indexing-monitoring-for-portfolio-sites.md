@@ -1,6 +1,7 @@
 # A better way to monitor indexing across multiple Search Console properties
 Build a consistent weekly workflow for properties, inventory coverage, priority pages, and historical comparisons with IndexTrack.
 Property monitoring
+Published: 2026-12-22
 
 Managing several websites introduces a practical challenge. Each property can have a different publishing rhythm, sitemap structure and level of technical complexity. An administrator might spend Monday checking a newly published guide, Wednesday reviewing a migrated product category and Friday producing a report. Without a consistent inventory, those checks become disconnected. IndexTrack is designed to create a local workspace for multiple Search Console properties available to an authorized Google account. You can decide which page groups deserve inspection and preserve the resulting observations for subsequent investigation.
 

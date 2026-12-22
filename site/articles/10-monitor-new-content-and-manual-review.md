@@ -1,6 +1,7 @@
 # Track new content and indexing follow-ups without unnecessary repeated checks
 Create a publishing-to-monitoring routine using URL discovery, uninspected filters, manual review and documented rechecks.
 Publishing workflow
+Published: 2026-12-22
 
 Publishing a useful page is the beginning of its search journey. Google needs to discover and process the address before a result may appear, and timing can vary across sites and individual URLs. A content team that publishes frequently may want to know which pages have been discovered locally, which have a recorded inspection result and which need a targeted follow-up. IndexTrack provides separate inventory, inspection and manual review workflows that can help organize these questions. A planned routine is more informative than dozens of disconnected requests.
 

@@ -1,6 +1,7 @@
 # What is IndexTrack? A practical guide to local indexing monitoring
 Learn what IndexTrack does, how it connects to Search Console, and how to turn scattered URL inspections into a reliable workspace.
 Getting started
+Published: 2026-12-22
 
 Google Search Console is a fundamental part of maintaining a website, especially when a new page launches, an old URL changes, or a site undergoes a migration. Checking one URL is manageable. Maintaining a clear record of hundreds of URLs across several properties takes more work. IndexTrack is designed for that recurring task. It provides a local dashboard where you can discover pages, inspect Google's recorded index information, and retain observations for later review. You can run it directly on your own computer.
 

@@ -1,6 +1,7 @@
 # How to install IndexTrack on Windows and connect Google Search Console
 A step-by-step walkthrough from downloading the source package to exploring demo mode and authorizing your own indexing workspace.
 Installation
+Published: 2026-12-22
 
 Installing a local search monitoring application is straightforward when the pieces are configured in the right order. IndexTrack includes a Python backend, a React frontend and a local SQLite database. The Windows scripts prepare those components and start a service that your browser can open. You will also need a Google Cloud OAuth client if you intend to inspect your own Search Console properties. This guide describes a practical installation that begins with the demo and moves to the live workspace only after the local setup works.
 

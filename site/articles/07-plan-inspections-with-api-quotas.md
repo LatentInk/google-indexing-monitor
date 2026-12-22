@@ -1,6 +1,7 @@
 # Plan bulk URL inspections around Google Search Console API quotas
 Learn how per-site inspection limits, local queues, retries and priority batches influence a sustainable monitoring schedule.
 API and automation
+Published: 2026-12-22
 
 A large URL inventory can make bulk inspection tempting. After discovering thousands of pages, a site owner may want an immediate status record for every address. Google Search Console's URL Inspection API has usage limits, however, and a useful monitoring process must balance capacity against the value of each request. IndexTrack includes a persistent inspection queue and configurable local rate limits to support that process. With thoughtful selections and a schedule suited to your sites, you can preserve useful coverage without overloading the available inspection capacity.
 

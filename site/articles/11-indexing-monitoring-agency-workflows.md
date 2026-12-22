@@ -1,6 +1,7 @@
 # Use IndexTrack for a privacy-conscious SEO agency reporting workflow
 Organize client property monitoring, select actionable inspections, create focused reports and keep confidential website information controlled.
 SEO operations
+Published: 2026-12-22
 
 Agencies and independent SEO consultants often manage several websites through Search Console. Each engagement can involve different access arrangements, reporting expectations, launch schedules and technical issues. A useful monitoring system must support predictable work across properties while protecting the information associated with each client. IndexTrack is a single-user application that runs locally and uses the authorized Google account to obtain its Search Console properties. It can support an individual practitioner's monitoring workflow with property-scoped URL inventories, persisted inspection history, job queues and local exports.
 

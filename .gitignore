@@ -23,5 +23,6 @@ dist/
 .vscode/
 .idea/
 .vercel/
+.seo-cache/
 .DS_Store
 Thumbs.db

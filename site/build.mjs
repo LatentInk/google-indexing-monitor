@@ -7,6 +7,7 @@ import {
 } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { resolve, dirname } from "node:path";
+import { pageMetadata, relatedArticles, structuredData } from "./seo.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const site = resolve(root, "site");
@@ -108,10 +109,13 @@ function markdown(text) {
 function articleFile(path) {
   const source = readFileSync(path, "utf8").replace(/^\uFEFF/, "");
   const [title, description, category, ...body] = source.split(/\r?\n/);
+  const published = body[0]?.match(/^Published: (\d{4}-\d{2}-\d{2})$/)?.[1];
+  if (published) body.shift();
   return {
     title: title.replace(/^# /, ""),
     description,
     category,
+    published,
     body: body.join("\n").trim(),
   };
 }
@@ -212,24 +216,44 @@ function footer() {
   );
 }
 function layout(path, title, description, content) {
+  const seo = pageMetadata(path, title, description);
+  const article = articles.find((item) => item.path === path);
+  const socialImage = domain + "/social-preview.png";
   return (
     '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-    escape(title) +
-    ' | IndexTrack</title><meta name="description" content="' +
-    escape(description) +
+    escape(seo.title) +
+    '</title><meta name="description" content="' +
+    escape(seo.description) +
+    '"><meta name="robots" content="index,follow,max-image-preview:large' +
     '"><link rel="canonical" href="' +
     domain +
     path +
     '"><meta property="og:type" content="' +
-    (path.startsWith("/blog/") && path !== "/blog/" ? "article" : "website") +
+    (article ? "article" : "website") +
     '"><meta property="og:title" content="' +
-    escape(title) +
-    ' | IndexTrack"><meta property="og:description" content="' +
-    escape(description) +
+    escape(seo.title) +
+    '"><meta property="og:description" content="' +
+    escape(seo.description) +
     '"><meta property="og:url" content="' +
     domain +
     path +
-    '"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head><body>' +
+    '"><meta property="og:site_name" content="IndexTrack"><meta property="og:locale" content="en_US"><meta property="og:image" content="' +
+    socialImage +
+    '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="IndexTrack local Search Console indexing monitor preview"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' +
+    escape(seo.title) +
+    '"><meta name="twitter:description" content="' +
+    escape(seo.description) +
+    '"><meta name="twitter:image" content="' +
+    socialImage +
+    '">' +
+    (article?.published
+      ? '<meta property="article:published_time" content="' +
+        article.published +
+        '">'
+      : "") +
+    '<script type="application/ld+json">' +
+    structuredData(domain, repo, path, title, seo.description, article) +
+    '</script><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head><body>' +
     header(path) +
     '<main id="content">' +
     content +
@@ -256,7 +280,7 @@ function pageHead(title, desc, blog = false) {
     "</p></div></section>"
   );
 }
-function prosePage(path, title, desc, body, extra = "") {
+function prosePage(path, title, desc, body, extra = "", related = "") {
   const { html, headingList } = markdown(body);
   const rail =
     '<aside class="rail"><strong>On this page</strong>' +
@@ -272,6 +296,7 @@ function prosePage(path, title, desc, body, extra = "") {
       '<div class="wrap content-layout"><article class="article">' +
       extra +
       html +
+      related +
       "</article>" +
       rail +
       "</div>",
@@ -302,15 +327,15 @@ const demo =
   '</div><div class="graph-caption"><span>Inspection history</span><span>Last 10 snapshots</span></div><table class="dash-table"><thead><tr><th>URL</th><th>Recorded status</th></tr></thead><tbody><tr><td>https://studio.example/</td><td class="green">● Indexed</td></tr><tr><td>https://studio.example/guides/</td><td class="green">● Indexed</td></tr><tr><td>https://studio.example/news/</td><td class="amber">● Uninspected</td></tr></tbody></table><p class="fine">Illustrative data · No account connected</p></div></div>';
 write(
   "/",
-  "Private Google Search Console indexing monitor",
+  "Google Search Console Indexing Monitor",
   "Download IndexTrack, a local-first Windows dashboard for tracking Google Search Console URL inspections, sitemaps and indexing history.",
-  '<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Local-first search console monitoring</div><h1>Track indexing.<br><span>Keep your data.</span></h1><p class="lead">An independent dashboard for Search Console properties, URL inspections, sitemap discovery and indexing history. Run the application on your own computer.</p><div class="actions">' +
+  '<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Local-first SEO monitoring</div><h1>Google Search Console <span>indexing monitor</span></h1><p class="lead">Track Google indexing status across your verified properties with IndexTrack. Inspect URLs in bulk, discover XML sitemaps and retain indexing history on your own computer.</p><div class="actions">' +
     button("/download/", "Download IndexTrack ↓") +
     button("/docs/", "Installation guide", true) +
     '</div><p class="fine">Windows source package · Your Google Cloud credentials · No hosted account required</p></div>' +
     demo +
     "</div></section>" +
-    '<section class="section"><div class="wrap"><div class="section-heading"><h2>Understand what Google has indexed</h2><p>Turn individual URL inspections into a structured workspace for all your authorized sites.</p></div><div class="grid">' +
+    '<section class="section"><div class="wrap"><div class="section-heading"><h2>Monitor Google indexing status across your websites</h2><p>Turn individual URL inspections into a structured workspace for all your authorized sites. Review <a href="/blog/read-url-inspection-results/">Google URL Inspection results</a> and understand recorded indexing, crawl and canonical signals.</p></div><div class="grid">' +
     [
       [
         "↗",
@@ -355,7 +380,7 @@ write(
       )
       .join("") +
     "</div></div></section>" +
-    '<section class="section alt"><div class="wrap split"><div><h2>Built around your computer</h2><p class="lead">IndexTrack connects from your local application to Google using OAuth. The distribution website serves documentation and source downloads.</p><a href="/privacy/">Read the privacy policy →</a></div><ul class="check-list"><li>OAuth tokens encrypted in your local workspace</li><li>Search Console results and history in local SQLite</li><li>No IndexTrack cloud account, analytics or hosted database</li><li>Read-only Google authorization by default</li><li>Source and issue tracker available on GitHub</li></ul></div></section>' +
+    '<section class="section alt"><div class="wrap split"><div><h2>Privacy-focused Search Console monitoring</h2><p class="lead">IndexTrack connects from your local application to Google using OAuth. The distribution website serves documentation and source downloads.</p><p><a href="/blog/google-oauth-privacy/">Learn how Google OAuth and local data storage work</a> · <a href="/privacy/">Privacy policy</a></p></div><ul class="check-list"><li>OAuth tokens encrypted in your local workspace</li><li>Search Console results and history in local SQLite</li><li>No IndexTrack cloud account, analytics or hosted database</li><li>Read-only Google authorization by default</li><li>Source and issue tracker available on GitHub</li></ul></div></section>' +
     '<section class="section"><div class="wrap"><div class="section-heading"><h2>Get started in three steps</h2><p>Try the demo first, then connect your own verified properties when you are ready.</p></div><div class="steps"><div class="step"><h3>Download and extract</h3><p>Get the latest source ZIP from GitHub and install the documented Python and Node.js prerequisites.</p></div><div class="step"><h3>Run local setup</h3><p>Run setup.bat and start.bat to open the fictional demo workspace in your browser.</p></div><div class="step"><h3>Connect Search Console</h3><p>Follow the Google Cloud setup guide, enter your local credentials and authorize read-only access.</p></div></div>' +
     button("/docs/", "View complete setup instructions") +
     "</div></section>" +
@@ -395,10 +420,10 @@ for (const page of [
 }
 write(
   "/blog/",
-  "IndexTrack blog",
+  "Google indexing and Search Console guides",
   "Guides to Google Search Console indexing monitoring, local setup, sitemap audits and privacy-conscious SEO workflows.",
   pageHead(
-    "IndexTrack blog",
+    "Google indexing and Search Console guides",
     "Practical articles on Search Console, indexing investigations and a local-first monitoring workflow.",
   ) +
     '<div class="wrap blog-grid">' +
@@ -411,13 +436,37 @@ for (const post of articles)
     post.title,
     post.description,
     post.body,
-    '<p class="reading">' +
+    '<p class="reading"><a href="/about/">IndexTrack project</a> · ' +
+      (post.published
+        ? '<time datetime="' +
+          post.published +
+          '">' +
+          new Date(post.published + "T12:00:00Z").toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            timeZone: "UTC",
+          }) +
+          "</time> · "
+        : "") +
       escape(post.category) +
       " · " +
       post.words +
       " words · " +
       Math.ceil(post.words / 200) +
       " min read</p>",
+    '<section class="related-articles"><h2>Related indexing guides</h2><ul>' +
+      relatedArticles(post, articles)
+        .map(
+          (item) =>
+            '<li><a href="' +
+            item.path +
+            '">' +
+            escape(item.title) +
+            "</a></li>",
+        )
+        .join("") +
+      '</ul><p><a href="/docs/">Complete IndexTrack installation and usage guide</a> · <a href="/download/">Download IndexTrack</a></p></section>',
   );
 write(
   "/updates/",
@@ -466,6 +515,8 @@ write(
 
 for (const asset of ["logo.svg", "style.css"])
   copyFileSync(resolve(site, asset), resolve(out, asset));
+for (const asset of readdirSync(resolve(site, "public")))
+  copyFileSync(resolve(site, "public", asset), resolve(out, asset));
 writeFileSync(
   resolve(out, "robots.txt"),
   "User-agent: *\nAllow: /\nSitemap: " + domain + "/sitemap.xml\n",

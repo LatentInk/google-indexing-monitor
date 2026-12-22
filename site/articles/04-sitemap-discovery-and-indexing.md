@@ -1,6 +1,7 @@
 # How to build an indexing inventory with XML sitemaps and IndexTrack
 Use sitemap discovery and URL imports to identify candidate pages, handle nested sitemap indexes and plan meaningful Google inspections.
 Sitemap discovery
+Published: 2026-12-22
 
 A sitemap records URLs that a website owner wants search engines to discover. Its structure is especially helpful for monitoring when a site contains many kinds of pages or publishes frequently. IndexTrack uses submitted sitemaps and publicly accessible sitemap files to create a local URL inventory. That inventory gives you a controlled way to decide which pages to inspect through the Google Search Console API. Starting from sitemap data makes the process easier to reproduce than collecting unrelated URLs from the browser, while still leaving room for intentional manual additions.
 

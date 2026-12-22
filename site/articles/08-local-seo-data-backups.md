@@ -1,6 +1,7 @@
 # Back up and export IndexTrack data for a safer SEO workflow
 Protect local inspection history, prepare reports, restore a workspace and make informed decisions about data retention.
 Data ownership
+Published: 2026-12-22
 
 A local monitoring tool gives you control over where the application records live. That control has a practical consequence: you are responsible for preserving the information you need and deleting what you no longer wish to retain. IndexTrack uses a SQLite database to keep property inventories, inspection records, job progress, settings and review information. Its Settings view supports exports and database snapshots. A thoughtful backup and reporting routine helps users maintain continuity across updates, computer changes or accidental file loss while keeping private website data within their intended boundaries.
 
