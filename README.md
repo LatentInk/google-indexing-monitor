@@ -127,3 +127,9 @@ Review generated migration code before applying it. Back up live data before mig
 ## Repository privacy
 
 The repository includes application source, migrations, tests, dependency manifests and a blank environment template. Configure credentials locally after cloning. Runtime data lives in the ignored data directory. Ignore rules also cover environment variants, database snapshots, private keys, common credential files and generated exports. Review staged changes before every future push, especially when adding screenshots, logs or sample datasets.
+
+## Distribution website and automatic deployments
+
+The [IndexTrack website](https://indextrack.vercel.app) is built from the main branch on Vercel. Changes to the application, documentation, or site source trigger a new production build. The download always points to the public main branch ZIP. The [project updates page](https://indextrack.vercel.app/updates/) identifies the deployed source revision and links to GitHub history.
+
+Website source is in `site/`. Run `npm run build` at the repository root to generate and validate the static pages in `dist/`. The site build does not start the Python application or access any local workspace records. When application behavior changes, update the appropriate installation documentation and articles in the same commit.
