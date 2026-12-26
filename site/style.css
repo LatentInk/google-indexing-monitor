@@ -492,6 +492,21 @@ h3 {
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
+.cover-credit {
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.cover-credit a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cover-credit a:hover {
+  color: var(--blue);
+}
 .post-cover-wrap {
   position: relative;
   display: block;

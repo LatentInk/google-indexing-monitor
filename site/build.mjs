@@ -505,12 +505,27 @@ for (const post of articles) {
   const railRecent = sortedRecent
     .filter((item) => item.path !== post.path)
     .slice(0, 3);
+  const coverCreditHtml = post.cover?.credit
+    ? '<figcaption class="cover-credit">Photo by <a href="' +
+      escape(post.cover.credit.sourceUrl) +
+      '" rel="noopener noreferrer">' +
+      escape(post.cover.credit.author) +
+      "</a> via " +
+      escape(post.cover.credit.source) +
+      ' (<a href="' +
+      escape(post.cover.credit.licenseUrl) +
+      '" rel="noopener noreferrer">' +
+      escape(post.cover.credit.license) +
+      "</a>)</figcaption>"
+    : "";
   const coverHtml = post.cover
     ? '<figure class="article-cover"><img src="' +
       post.cover.src +
       '" alt="' +
       escape(post.cover.alt) +
-      '" width="1200" height="675" loading="eager" decoding="async"></figure>'
+      '" width="1200" height="675" loading="eager" decoding="async">' +
+      coverCreditHtml +
+      "</figure>"
     : "";
   const metaHtml =
     '<p class="reading reading-meta"><a href="/about/">IndexTrack project</a> · ' +

@@ -238,14 +238,38 @@ const covers = {
   "product-demos-in-30-seconds-reels-for-online-sellers": [
     "/covers/product-demos-in-30-seconds-reels-for-online-sellers.jpg",
     "Creator filming a 30-second product demo reel on a smartphone",
+    {
+      author: "Jakob Owens",
+      source: "Wikimedia Commons (Unsplash)",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Filming_essentials_(Unsplash).jpg",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   ],
   "weekly-content-system-for-people-with-no-time": [
     "/covers/weekly-content-system-for-people-with-no-time.jpg",
     "Organized desk with planner notebook, laptop and coffee for weekly content planning",
+    {
+      author: "Freddy Castro",
+      source: "Wikimedia Commons (Unsplash)",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Coffee,_notebooks_and_pen_(Unsplash).jpg",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   ],
   "posting-across-time-zones": [
     "/covers/posting-across-time-zones.jpg",
     "World map and laptop representing scheduling social media posts across time zones",
+    {
+      author: "calflier001",
+      source: "Wikimedia Commons",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:WORLD_MAP_AND_TIME_ZONE_CLOCKS_AT_DON_MUENG_AIRPORT_BANGKOK_THAILAND_JAN_2013_(8511892193).jpg",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    },
   ],
   "turn-your-expertise-into-swipeable-lessons": [
     "/covers/turn-your-expertise-into-swipeable-lessons.jpg",
@@ -254,6 +278,14 @@ const covers = {
   "using-linkedin-carousels-beyond-the-resume": [
     "/covers/using-linkedin-carousels-beyond-the-resume.jpg",
     "Modern desk setup with laptop for building professional LinkedIn carousels",
+    {
+      author: "Aleksi Tappura",
+      source: "Wikimedia Commons (Unsplash)",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   ],
   "reusing-product-information-on-instagram": [
     "/covers/reusing-product-information-on-instagram.jpg",
@@ -262,6 +294,14 @@ const covers = {
   "using-short-video-to-promote-your-next-event": [
     "/covers/using-short-video-to-promote-your-next-event.jpg",
     "Speaker presenting to an engaged audience at a live event",
+    {
+      author: "Web Summit",
+      source: "Wikimedia Commons",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:DWS2012Thur-16_(8097033817).jpg",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    },
   ],
   "running-a-community-page-without-burning-out": [
     "/covers/running-a-community-page-without-burning-out.jpg",
@@ -270,17 +310,33 @@ const covers = {
   "planning-ahead-for-seasonal-peaks": [
     "/covers/planning-ahead-for-seasonal-peaks.jpg",
     "Marketing calendar and planning notes arranged on a desk for seasonal campaigns",
+    {
+      author: "William Iven",
+      source: "Wikimedia Commons (Unsplash)",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:William_Iven_2015-02-11_(Unsplash).jpg",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   ],
   "hiring-in-a-crowded-market-linkedin-carousels": [
     "/covers/hiring-in-a-crowded-market-linkedin-carousels.jpg",
     "Team members having a friendly hiring conversation in a modern office",
+    {
+      author: "Andriatriv",
+      source: "Wikimedia Commons",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Employer_Matchmaking_at_Tech_Elevator.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
   ],
 };
 
 export function articleCover(path) {
   const key = path.split("/")[2];
   const entry = covers[key];
-  return entry ? { src: entry[0], alt: entry[1] } : null;
+  return entry ? { src: entry[0], alt: entry[1], credit: entry[2] || null } : null;
 }
 
 export function relatedArticles(post, articles) {
