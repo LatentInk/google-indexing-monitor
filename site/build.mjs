@@ -4,10 +4,16 @@ import {
   readdirSync,
   mkdirSync,
   copyFileSync,
+  cpSync,
 } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { resolve, dirname } from "node:path";
-import { pageMetadata, relatedArticles, structuredData } from "./seo.mjs";
+import {
+  articleCover,
+  pageMetadata,
+  relatedArticles,
+  structuredData,
+} from "./seo.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const site = resolve(root, "site");
@@ -130,10 +136,12 @@ const articles = readdirSync(resolve(site, "articles"))
         .match(/\b[\w]+(?:[-’'][\w]+)*\b/g)?.length || 0;
     if (words < 600 || words > 1000)
       throw Error(name + " contains " + words + " words. Expected 600–1000.");
+    const path = "/blog/" + name.replace(/^\d+-/, "").replace(/\.md$/, "") + "/";
     return {
       ...info,
       words,
-      path: "/blog/" + name.replace(/^\d+-/, "").replace(/\.md$/, "") + "/",
+      path,
+      cover: articleCover(path),
     };
   });
 if (articles.length < 11) throw Error("Expected at least eleven blog posts.");
@@ -218,7 +226,12 @@ function footer() {
 function layout(path, title, description, content) {
   const seo = pageMetadata(path, title, description);
   const article = articles.find((item) => item.path === path);
-  const socialImage = domain + "/social-preview.png";
+  const socialImage = article?.cover
+    ? domain + article.cover.src
+    : domain + "/social-preview.png";
+  const socialAlt = article?.cover
+    ? article.cover.alt
+    : "IndexTrack local Search Console indexing monitor preview";
   return (
     '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
     escape(seo.title) +
@@ -239,7 +252,9 @@ function layout(path, title, description, content) {
     path +
     '"><meta property="og:site_name" content="IndexTrack"><meta property="og:locale" content="en_US"><meta property="og:image" content="' +
     socialImage +
-    '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="IndexTrack local Search Console indexing monitor preview"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' +
+    '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="' +
+    escape(socialAlt) +
+    '"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' +
     escape(seo.title) +
     '"><meta name="twitter:description" content="' +
     escape(seo.description) +
@@ -280,14 +295,27 @@ function pageHead(title, desc, blog = false) {
     "</p></div></section>"
   );
 }
-function prosePage(path, title, desc, body, extra = "", related = "") {
+function prosePage(
+  path,
+  title,
+  desc,
+  body,
+  extra = "",
+  related = "",
+  railExtra = "",
+) {
   const { html, headingList } = markdown(body);
+  if (/<p>#{1,3} /.test(html)) {
+    throw Error("Raw markdown heading found inside <p> on " + path);
+  }
   const rail =
-    '<aside class="rail"><strong>On this page</strong>' +
+    '<aside class="rail"><div class="rail-section"><strong>On this page</strong>' +
     headingList
       .map(([id, name]) => '<a href="#' + id + '">' + escape(name) + "</a>")
       .join("") +
-    '<a href="/download/">Download IndexTrack →</a></aside>';
+    "</div>" +
+    railExtra +
+    '<div class="rail-section"><a class="rail-cta" href="/download/">Download IndexTrack →</a></div></aside>';
   write(
     path,
     title,
@@ -303,11 +331,23 @@ function prosePage(path, title, desc, body, extra = "", related = "") {
   );
 }
 const postCard = (post, index) =>
-  '<article class="post-card"><div class="post-top"><span class="post-icon" aria-hidden="true">' +
-  ["↗", "✓", "≡", "⌕"][index % 4] +
-  "</span>" +
-  escape(post.category) +
-  '</div><div class="post-content"><span class="reading">' +
+  '<article class="post-card">' +
+  (post.cover
+    ? '<a class="post-cover-wrap" href="' +
+      post.path +
+      '"><img class="post-cover" src="' +
+      post.cover.src +
+      '" alt="' +
+      escape(post.cover.alt) +
+      '" width="1200" height="675" loading="lazy" decoding="async"><span class="post-cat-badge">' +
+      escape(post.category) +
+      "</span></a>"
+    : '<div class="post-top"><span class="post-icon" aria-hidden="true">' +
+      ["↗", "✓", "≡", "⌕"][index % 4] +
+      "</span>" +
+      escape(post.category) +
+      "</div>") +
+  '<div class="post-content"><span class="reading">' +
   Math.ceil(post.words / 200) +
   ' min read</span><h2><a href="' +
   post.path +
@@ -318,6 +358,28 @@ const postCard = (post, index) =>
   '</p><a class="read-link" href="' +
   post.path +
   '">Read article →</a></div></article>';
+const miniPostCard = (item, index) =>
+  '<a class="mini-post-card" href="' +
+  item.path +
+  '">' +
+  (item.cover
+    ? '<img class="mini-post-thumb" src="' +
+      item.cover.src +
+      '" alt="' +
+      escape(item.cover.alt) +
+      '" width="600" height="338" loading="lazy" decoding="async">'
+    : '<div class="mini-post-badge b' +
+      ((index % 3) + 1) +
+      '">' +
+      escape(item.category) +
+      "</div>") +
+  '<div class="mini-post-body"><span class="reading">' +
+  escape(item.category) +
+  " · " +
+  Math.ceil(item.words / 200) +
+  " min read</span><strong>" +
+  escape(item.title) +
+  "</strong></div></a>";
 const demo =
   '<div class="dash" aria-label="Illustrative dashboard preview using fictional data"><div class="dash-top"><span>IndexTrack workspace</span><span class="local">● Local demo</span></div><div class="dash-body"><div class="dash-title">Index coverage overview</div><div class="metric-grid"><div class="metric"><strong>248</strong>Discovered URLs</div><div class="metric"><strong>186</strong>Indexed</div><div class="metric"><strong>42</strong>Needs review</div></div><div class="graph" aria-hidden="true">' +
   Array.from(
@@ -430,44 +492,82 @@ write(
     articles.map(postCard).join("") +
     "</div>",
 );
-for (const post of articles)
+const sortedRecent = [...articles].sort((a, b) => {
+  const d = (b.published || "").localeCompare(a.published || "");
+  return d !== 0 ? d : b.path.localeCompare(a.path);
+});
+for (const post of articles) {
+  const related = relatedArticles(post, articles);
+  const relatedSet = new Set([post.path, ...related.map((r) => r.path)]);
+  const recent = sortedRecent
+    .filter((item) => !relatedSet.has(item.path))
+    .slice(0, 3);
+  const railRecent = sortedRecent
+    .filter((item) => item.path !== post.path)
+    .slice(0, 3);
+  const coverHtml = post.cover
+    ? '<figure class="article-cover"><img src="' +
+      post.cover.src +
+      '" alt="' +
+      escape(post.cover.alt) +
+      '" width="1200" height="675" loading="eager" decoding="async"></figure>'
+    : "";
+  const metaHtml =
+    '<p class="reading reading-meta"><a href="/about/">IndexTrack project</a> · ' +
+    (post.published
+      ? '<time datetime="' +
+        post.published +
+        '">' +
+        new Date(post.published + "T12:00:00Z").toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          timeZone: "UTC",
+        }) +
+        "</time> · "
+      : "") +
+    '<span class="meta-pill">' +
+    escape(post.category) +
+    "</span> · " +
+    post.words +
+    " words · " +
+    Math.ceil(post.words / 200) +
+    " min read</p>" +
+    coverHtml;
+  const bottomHtml =
+    (related.length
+      ? '<section class="related-articles"><h2>Related guides</h2><div class="mini-post-grid">' +
+        related.map(miniPostCard).join("") +
+        "</div></section>"
+      : "") +
+    (recent.length
+      ? '<section class="recent-articles"><h2>Recent articles</h2><div class="mini-post-grid">' +
+        recent.map(miniPostCard).join("") +
+        "</div></section>"
+      : "") +
+    '<p class="article-footer-links"><a href="/blog/">← Browse all ' +
+    articles.length +
+    ' articles</a> · <a href="/docs/">Complete IndexTrack guide</a> · <a href="/download/">Download IndexTrack</a></p>';
+  const railExtra = railRecent.length
+    ? '<div class="rail-section"><strong>Recent articles</strong>' +
+      railRecent
+        .map(
+          (item) =>
+            '<a href="' + item.path + '">' + escape(item.title) + "</a>",
+        )
+        .join("") +
+      "</div>"
+    : "";
   prosePage(
     post.path,
     post.title,
     post.description,
     post.body,
-    '<p class="reading"><a href="/about/">IndexTrack project</a> · ' +
-      (post.published
-        ? '<time datetime="' +
-          post.published +
-          '">' +
-          new Date(post.published + "T12:00:00Z").toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-            timeZone: "UTC",
-          }) +
-          "</time> · "
-        : "") +
-      escape(post.category) +
-      " · " +
-      post.words +
-      " words · " +
-      Math.ceil(post.words / 200) +
-      " min read</p>",
-    '<section class="related-articles"><h2>Related indexing guides</h2><ul>' +
-      relatedArticles(post, articles)
-        .map(
-          (item) =>
-            '<li><a href="' +
-            item.path +
-            '">' +
-            escape(item.title) +
-            "</a></li>",
-        )
-        .join("") +
-      '</ul><p><a href="/docs/">Complete IndexTrack installation and usage guide</a> · <a href="/download/">Download IndexTrack</a></p></section>',
+    metaHtml,
+    bottomHtml,
+    railExtra,
   );
+}
 write(
   "/updates/",
   "Project updates",
@@ -515,8 +615,7 @@ write(
 
 for (const asset of ["logo.svg", "style.css"])
   copyFileSync(resolve(site, asset), resolve(out, asset));
-for (const asset of readdirSync(resolve(site, "public")))
-  copyFileSync(resolve(site, "public", asset), resolve(out, asset));
+cpSync(resolve(site, "public"), out, { recursive: true });
 writeFileSync(
   resolve(out, "robots.txt"),
   "User-agent: *\nAllow: /\nSitemap: " + domain + "/sitemap.xml\n",

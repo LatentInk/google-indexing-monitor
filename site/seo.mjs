@@ -79,6 +79,46 @@ const metadata = {
     "SEO Agency Indexing Monitoring Workflow",
     "Organize client Search Console properties with IndexTrack. Choose inspection priorities, create focused SEO reports and protect confidential indexing records.",
   ],
+  "/blog/product-demos-in-30-seconds-reels-for-online-sellers/": [
+    "Product Demos in 30 Seconds: Reels for Online Sellers",
+    "Plan, film and batch simple 30-second product demo reels that show real value, build buyer trust and drive inquiries for online sellers.",
+  ],
+  "/blog/weekly-content-system-for-people-with-no-time/": [
+    "A Weekly Content System for People Who Have No Time",
+    "Build a repeatable weekly social media workflow using content pillars, quick drafting, voice editing and scheduled engagement in under two hours.",
+  ],
+  "/blog/posting-across-time-zones/": [
+    "Posting Across Time Zones: Reach Customers When They're Online",
+    "Plan a regional social media calendar and schedule posts for each audience's active hours while keeping room for timely replies and updates.",
+  ],
+  "/blog/turn-your-expertise-into-swipeable-lessons/": [
+    "Turn Your Expertise Into Swipeable Lessons",
+    "Turn client questions and everyday know-how into clear Instagram carousels with simple slide structure, consistent visuals and practical captions.",
+  ],
+  "/blog/using-linkedin-carousels-beyond-the-resume/": [
+    "Beyond the Resume: Using LinkedIn Carousels to Show What You Can Do",
+    "Use practical LinkedIn carousels to show how you think, highlight real projects and build credibility with recruiters and peers.",
+  ],
+  "/blog/reusing-product-information-on-instagram/": [
+    "From Listing to Post: Reusing Product Information on Instagram",
+    "Repurpose product listings into focused Instagram posts by highlighting one clear benefit per post, keeping pricing accurate and balancing sales with tips.",
+  ],
+  "/blog/using-short-video-to-promote-your-next-event/": [
+    "Filling the Room: Using Short Video to Promote Your Next Event",
+    "Promote workshops, launches and meetups with a phased short-video timeline covering speaker intros, venue clips, captions and post-event highlights.",
+  ],
+  "/blog/running-a-community-page-without-burning-out/": [
+    "Running a Community Page: Keeping Members Engaged Without Burning Out",
+    "Keep a community page active with rotating content pillars, member contributions, clear moderation rules and sustainable routines.",
+  ],
+  "/blog/planning-ahead-for-seasonal-peaks/": [
+    "Planning Ahead for Seasonal Peaks: A Content Calendar That Runs Itself",
+    "Map key dates early, plan phased seasonal campaigns, batch content ahead of time and prepare operations so your calendar runs smoothly during peaks.",
+  ],
+  "/blog/hiring-in-a-crowded-market-linkedin-carousels/": [
+    "Hiring in a Crowded Market: Showing Candidates What It's Like to Work With You",
+    "Attract stronger job candidates with honest LinkedIn carousels covering day-to-day work, team introductions, hiring stages and clear role details.",
+  ],
 };
 
 export function pageMetadata(path, title, description) {
@@ -142,7 +182,106 @@ const links = {
     "local-seo-data-backups",
     "audit-website-migration-indexing",
   ],
+  "product-demos-in-30-seconds-reels-for-online-sellers": [
+    "using-short-video-to-promote-your-next-event",
+    "reusing-product-information-on-instagram",
+    "weekly-content-system-for-people-with-no-time",
+  ],
+  "weekly-content-system-for-people-with-no-time": [
+    "posting-across-time-zones",
+    "planning-ahead-for-seasonal-peaks",
+    "running-a-community-page-without-burning-out",
+  ],
+  "posting-across-time-zones": [
+    "planning-ahead-for-seasonal-peaks",
+    "weekly-content-system-for-people-with-no-time",
+    "running-a-community-page-without-burning-out",
+  ],
+  "turn-your-expertise-into-swipeable-lessons": [
+    "using-linkedin-carousels-beyond-the-resume",
+    "reusing-product-information-on-instagram",
+    "weekly-content-system-for-people-with-no-time",
+  ],
+  "using-linkedin-carousels-beyond-the-resume": [
+    "hiring-in-a-crowded-market-linkedin-carousels",
+    "turn-your-expertise-into-swipeable-lessons",
+    "weekly-content-system-for-people-with-no-time",
+  ],
+  "reusing-product-information-on-instagram": [
+    "product-demos-in-30-seconds-reels-for-online-sellers",
+    "turn-your-expertise-into-swipeable-lessons",
+    "planning-ahead-for-seasonal-peaks",
+  ],
+  "using-short-video-to-promote-your-next-event": [
+    "product-demos-in-30-seconds-reels-for-online-sellers",
+    "running-a-community-page-without-burning-out",
+    "planning-ahead-for-seasonal-peaks",
+  ],
+  "running-a-community-page-without-burning-out": [
+    "weekly-content-system-for-people-with-no-time",
+    "using-short-video-to-promote-your-next-event",
+    "posting-across-time-zones",
+  ],
+  "planning-ahead-for-seasonal-peaks": [
+    "posting-across-time-zones",
+    "weekly-content-system-for-people-with-no-time",
+    "reusing-product-information-on-instagram",
+  ],
+  "hiring-in-a-crowded-market-linkedin-carousels": [
+    "using-linkedin-carousels-beyond-the-resume",
+    "turn-your-expertise-into-swipeable-lessons",
+    "running-a-community-page-without-burning-out",
+  ],
 };
+
+const covers = {
+  "product-demos-in-30-seconds-reels-for-online-sellers": [
+    "/covers/product-demos-in-30-seconds-reels-for-online-sellers.jpg",
+    "Creator filming a 30-second product demo reel on a smartphone",
+  ],
+  "weekly-content-system-for-people-with-no-time": [
+    "/covers/weekly-content-system-for-people-with-no-time.jpg",
+    "Organized desk with planner notebook, laptop and coffee for weekly content planning",
+  ],
+  "posting-across-time-zones": [
+    "/covers/posting-across-time-zones.jpg",
+    "World map and laptop representing scheduling social media posts across time zones",
+  ],
+  "turn-your-expertise-into-swipeable-lessons": [
+    "/covers/turn-your-expertise-into-swipeable-lessons.jpg",
+    "Designer planning educational carousel slides on a tablet workspace",
+  ],
+  "using-linkedin-carousels-beyond-the-resume": [
+    "/covers/using-linkedin-carousels-beyond-the-resume.jpg",
+    "Modern desk setup with laptop for building professional LinkedIn carousels",
+  ],
+  "reusing-product-information-on-instagram": [
+    "/covers/reusing-product-information-on-instagram.jpg",
+    "Clean flat-lay product photography setup for repurposing listings on Instagram",
+  ],
+  "using-short-video-to-promote-your-next-event": [
+    "/covers/using-short-video-to-promote-your-next-event.jpg",
+    "Speaker presenting to an engaged audience at a live event",
+  ],
+  "running-a-community-page-without-burning-out": [
+    "/covers/running-a-community-page-without-burning-out.jpg",
+    "Group of people collaborating and smiling in a community workspace",
+  ],
+  "planning-ahead-for-seasonal-peaks": [
+    "/covers/planning-ahead-for-seasonal-peaks.jpg",
+    "Marketing calendar and planning notes arranged on a desk for seasonal campaigns",
+  ],
+  "hiring-in-a-crowded-market-linkedin-carousels": [
+    "/covers/hiring-in-a-crowded-market-linkedin-carousels.jpg",
+    "Team members having a friendly hiring conversation in a modern office",
+  ],
+};
+
+export function articleCover(path) {
+  const key = path.split("/")[2];
+  const entry = covers[key];
+  return entry ? { src: entry[0], alt: entry[1] } : null;
+}
 
 export function relatedArticles(post, articles) {
   const key = post.path.split("/")[2];
@@ -244,6 +383,7 @@ export function structuredData(
       wordCount: article.words,
       inLanguage: "en",
       ...(article.published ? { datePublished: article.published } : {}),
+      ...(article.cover ? { image: domain + article.cover.src } : {}),
     };
     webpage.mainEntity = { "@id": blogPosting["@id"] };
     graph.push(blogPosting);
