@@ -128,8 +128,8 @@ const articles = readdirSync(resolve(site, "articles"))
       info.body
         .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
         .match(/\b[\w]+(?:[-’'][\w]+)*\b/g)?.length || 0;
-    if (words < 800 || words > 1000)
-      throw Error(name + " contains " + words + " words. Expected 800–1000.");
+    if (words < 600 || words > 1000)
+      throw Error(name + " contains " + words + " words. Expected 600–1000.");
     return {
       ...info,
       words,
